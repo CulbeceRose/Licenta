@@ -1,0 +1,56 @@
+.h-wrapper {
+  background: #a37fd8;
+  color: white;
+}
+
+.h-container {
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+}
+
+.h-logo {
+  width: 130px;
+  height: auto;
+}
+
+.h-menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.h-menu a {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.h-menu a:hover {
+  color: #ddddff;
+}
+
+.h-menu .button {
+  background-color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.h-menu .button a {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #a37fd8;
+  text-decoration: none;
+}
+
+.h-menu .button:hover {
+  background-color: #f2f2f2;
+}
