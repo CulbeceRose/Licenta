@@ -13,6 +13,7 @@ from torchvision import transforms
 from scipy.ndimage import distance_transform_edt
 from skimage.filters import gaussian
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 editphoto = Blueprint('editphoto', __name__)
 
 def backround_blur(input_foto):
@@ -75,7 +76,9 @@ def pencil_sketch_effect(image_path):
     dark_sketch = np.power(sketch_filter / 255.0, gamma) * 255
     return dark_sketch.astype(np.uint8)
 
-def ascii_to_image(image_path, new_width=100, font_path="C:\Licenta\website\Inconsolata_Condensed-Bold.ttf", output_image="ascii_image.png"):
+def ascii_to_image(image_path, new_width=100, font_path=None, output_image="ascii_image.png"):
+    if font_path is None:
+        font_path = os.path.join(BASE_DIR, "Inconsolata_Condensed-Bold.ttf")
     ASCII_CHARS = ["@", "#", "S", "%", "?", "*", "+", ";", ":", ",", "."]
 
     image = Image.open(image_path)
@@ -285,7 +288,7 @@ def apply_brightness_high(image_bgr):
 def reinhard_color_transfer(source_bgr_img, template_img_path=None):
 
     if template_img_path is None:
-        template_img_path = r"C:\Licenta\website\client\public\login.png"
+        template_img_path = os.path.join(BASE_DIR, "client", "public", "login.png")
     template_bgr_img = cv2.imread(template_img_path)
     try:
         template_bgr_img = cv2.imread(template_img_path)
@@ -470,7 +473,7 @@ def enhance_image(model, lr_tensor, device):
     return denormalize(sr_tensor.squeeze(0).cpu())
 
 def run_enhancement_for_single_image(input_image_path):
-    model_path = r"C:\Licenta\website\checkpoint_epoch494.pth"    
+    model_path = os.path.join(BASE_DIR, "checkpoint_epoch494.pth")
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"Folosind dispozitivul: {device}")
